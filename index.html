@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sallun Cell</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+/* FUNDO ANIMADO */
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background:
+radial-gradient(circle at 20% 20%, #00AEEF22 2px, transparent 2px),
+radial-gradient(circle at 80% 40%, #00AEEF22 2px, transparent 2px),
+radial-gradient(circle at 40% 80%, #00AEEF22 2px, transparent 2px);
+background-size:120px 120px;
+animation:mover 12s linear infinite;
+z-index:-1;
+}
+
+@keyframes mover{
+from{
+background-position:0 0;
+}
+to{
+background-position:120px 120px;
+}
+}
+
+/* HEADER */
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 50px;
+background:rgba(0,0,0,0.8);
+backdrop-filter:blur(10px);
+border-bottom:1px solid #00AEEF;
+z-index:999;
+}
+
+.logo{
+font-size:30px;
+font-weight:700;
+color:#00AEEF;
+text-shadow:0 0 15px #00AEEF;
+animation:neon 2s infinite alternate;
+}
+
+@keyframes neon{
+from{
+text-shadow:0 0 10px #00AEEF;
+}
+to{
+text-shadow:
+0 0 20px #00AEEF,
+0 0 40px #00AEEF;
+}
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:25px;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#00AEEF;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+background:
+linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.8)),
+url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200') center/cover;
+}
+
+.hero-content{
+max-width:850px;
+animation:fade 1.5s ease;
+}
+
+.hero h1{
+font-size:65px;
+color:#00AEEF;
+margin-bottom:20px;
+text-shadow:0 0 20px #00AEEF;
+}
+
+.hero p{
+font-size:22px;
+margin-bottom:35px;
+line-height:1.6;
+}
+
+.btn{
+display:inline-block;
+padding:16px 35px;
+background:#00AEEF;
+color:white;
+text-decoration:none;
+border-radius:12px;
+font-weight:600;
+transition:0.3s;
+box-shadow:0 0 20px #00AEEF;
+}
+
+.btn:hover{
+transform:scale(1.05);
+background:#008dc0;
+}
+
+/* SEÇÕES */
+
+.section{
+padding:100px 50px;
+text-align:center;
+}
+
+.section h2{
+font-size:42px;
+margin-bottom:50px;
+color:#00AEEF;
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+background:#071B34;
+padding:35px;
+border-radius:20px;
+transition:0.4s;
+border:1px solid transparent;
+animation:subir 1s ease;
+}
+
+.card:hover{
+transform:translateY(-10px);
+border:1px solid #00AEEF;
+box-shadow:0 0 25px #00AEEF;
+}
+
+.card h3{
+margin-bottom:15px;
+font-size:24px;
+}
+
+/* PRODUTOS */
+
+.produtos img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+/* DEPOIMENTOS */
+
+.depoimento{
+background:#071B34;
+padding:30px;
+border-radius:20px;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+background:#00AEEF;
+padding:90px 20px;
+text-align:center;
+}
+
+.whatsapp h2{
+font-size:42px;
+margin-bottom:20px;
+}
+
+.whatsapp p{
+font-size:20px;
+margin-bottom:30px;
+}
+
+/* FOOTER */
+
+footer{
+background:#071B34;
+padding:40px;
+text-align:center;
+border-top:1px solid #00AEEF;
+}
+
+footer p{
+margin-top:10px;
+}
+
+/* BOTÃO FLUTUANTE */
+
+.float-whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#00AEEF;
+width:65px;
+height:65px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+text-decoration:none;
+color:white;
+box-shadow:0 0 20px #00AEEF;
+z-index:999;
+transition:0.3s;
+}
+
+.float-whatsapp:hover{
+transform:scale(1.1);
+}
+
+/* ANIMAÇÕES */
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes subir{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* SCROLL */
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-track{
+background:#050505;
+}
+
+::-webkit-scrollbar-thumb{
+background:#00AEEF;
+border-radius:10px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:768px){
+
+header{
+padding:20px;
+flex-direction:column;
+}
+
+nav{
+margin-top:15px;
+}
+
+.hero h1{
+font-size:42px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.section{
+padding:80px 20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Sallun Cell</div>
+
+<nav>
+<a href="#inicio">Início</a>
+<a href="#servicos">Serviços</a>
+<a href="#produtos">Produtos</a>
+<a href="#contato">Contato</a>
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="inicio">
+
+<div class="hero-content">
+
+<h1>Sua assistência e loja completa</h1>
+
+<p>
+Compra, venda, conserto e acessórios para celulares com qualidade, rapidez e confiança.
+</p>
+
+<a href="https://wa.me/554599829121" class="btn">
+Falar no WhatsApp
+</a>
+
+</div>
+
+</section>
+
+<!-- SERVIÇOS -->
+
+<section class="section" id="servicos">
+
+<h2>Nossos Serviços</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>📱 Conserto</h3>
+<p>Assistência técnica especializada para diversas marcas.</p>
+</div>
+
+<div class="card">
+<h3>🔄 Compra e Venda</h3>
+<p>Celulares usados com qualidade e garantia.</p>
+</div>
+
+<div class="card">
+<h3>🎧 Fones e Acessórios</h3>
+<p>Produtos modernos e de alta qualidade.</p>
+</div>
+
+<div class="card">
+<h3>🛡️ Capinhas</h3>
+<p>Proteção e estilo para seu smartphone.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- DIFERENCIAIS -->
+
+<section class="section">
+
+<h2>Por que escolher a Sallun Cell?</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>⚡ Atendimento Rápido</h3>
+</div>
+
+<div class="card">
+<h3>💰 Preço Justo</h3>
+</div>
+
+<div class="card">
+<h3>✅ Qualidade Garantida</h3>
+</div>
+
+<div class="card">
+<h3>🔧 Técnicos Especializados</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- PRODUTOS -->
+
+<section class="section produtos" id="produtos">
+
+<h2>Produtos em Destaque</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1510557880182-3f8cbf30d0f7?q=80&w=1200">
+<h3>iPhones</h3>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?q=80&w=1200">
+<h3>Capinhas</h3>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1200">
+<h3>Fones Premium</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- DEPOIMENTOS -->
+
+<section class="section">
+
+<h2>Clientes Satisfeitos</h2>
+
+<div class="cards">
+
+<div class="depoimento">
+<p>
+"Atendimento excelente e conserto super rápido!"
+</p>
+<br>
+<strong>★★★★★</strong>
+</div>
+
+<div class="depoimento">
+<p>
+"Comprei meu celular usado e veio perfeito."
+</p>
+<br>
+<strong>★★★★★</strong>
+</div>
+
+<div class="depoimento">
+<p>
+"Melhor loja de acessórios da cidade."
+</p>
+<br>
+<strong>★★★★★</strong>
+</div>
+
+</div>
+
+</section>
+
+<!-- WHATSAPP -->
+
+<section class="whatsapp" id="contato">
+
+<h2>Atendimento rápido no WhatsApp</h2>
+
+<p>
+Fale agora com a Sallun Cell e faça seu orçamento em minutos.
+</p>
+
+<a href="https://wa.me/554599829121" class="btn">
+Solicitar Orçamento
+</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>Sallun Cell</h2>
+
+<p>
+Tecnologia e confiança em um só lugar.
+</p>
+
+<p>
+WhatsApp: (45) 9982-9121
+</p>
+
+</footer>
+
+<!-- BOTÃO FLUTUANTE -->
+
+<a class="float-whatsapp"
+href="https://wa.me/554599829121">
+💬
+</a>
+
+</body>
+</html>
+<!-- CONTINUAÇÃO FINAL -->
+
+<!-- EFEITO EXTRA NAS IMAGENS -->
+
+<style>
+
+.produtos .card img{
+transition:0.4s;
+}
+
+.produtos .card:hover img{
+transform:scale(1.05);
+}
+
+/* EFEITO GLASS */
+
+.card,
+.depoimento{
+backdrop-filter:blur(10px);
+background:rgba(7,27,52,0.85);
+}
+
+/* SOMBRA GERAL */
+
+.card,
+.btn,
+.float-whatsapp{
+box-shadow:0 0 20px rgba(0,174,239,0.3);
+}
+
+/* HOVER MENU */
+
+nav a{
+position:relative;
+}
+
+nav a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-5px;
+width:0%;
+height:2px;
+background:#00AEEF;
+transition:0.3s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+/* HERO OVERLAY */
+
+.hero::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(
+to bottom,
+rgba(0,0,0,0.4),
+rgba(0,0,0,0.8)
+);
+z-index:0;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+/* RESPONSIVO EXTRA */
+
+@media(max-width:500px){
+
+.hero h1{
+font-size:34px;
+}
+
+.logo{
+font-size:24px;
+}
+
+nav a{
+margin-left:10px;
+font-size:14px;
+}
+
+.btn{
+padding:14px 24px;
+font-size:14px;
+}
+
+.section h2{
+font-size:30px;
+}
+
+}
+
+</style>
+
+<script>
+
+window.addEventListener("scroll",()=>{
+
+const header = document.querySelector("header");
+
+if(window.scrollY > 50){
+header.style.background = "#050505";
+}else{
+header.style.background = "rgba(0,0,0,0.8)";
+}
+
+});
+
+console.log("Site Sallun Cell carregado com sucesso 🚀");
+
+</script>
+
+</body>
+</html>
+<!-- IA AVANÇADA SALLUN CELL + BOTÃO ANIMADO -->
+
+<div class="chat-toggle" onclick="toggleChat()">
+
+<div class="icon">
+📱
+</div>
+
+<div class="icon">
+🛠️
+</div>
+
+<div class="icon">
+🛡️
+</div>
+
+</div>
+
+<div class="chat-box" id="chatBox">
+
+<div class="chat-header">
+
+<div>
+🤖 Sallun IA
+</div>
+
+<div class="close-chat" onclick="toggleChat()">
+✖
+</div>
+
+</div>
+
+<div class="quick-questions">
+
+<button onclick="quickQuestion('conserto')">
+📱 Conserto
+</button>
+
+<button onclick="quickQuestion('capinhas')">
+🛡️ Capinhas
+</button>
+
+<button onclick="quickQuestion('fones')">
+🎧 Fones
+</button>
+
+<button onclick="quickQuestion('usados')">
+🔄 Usados
+</button>
+
+<button onclick="quickQuestion('whatsapp')">
+📞 WhatsApp
+</button>
+
+</div>
+
+<div class="chat-messages" id="chatMessages">
+
+<div class="bot">
+👋 Olá! Eu sou a IA da Sallun Cell.<br><br>
+
+Posso ajudar com:
+<br><br>
+
+📱 Consertos<br>
+🛡️ Capinhas<br>
+🎧 Fones<br>
+🔄 Celulares usados<br>
+💳 Pagamentos<br>
+📞 Contato
+</div>
+
+</div>
+
+<div class="typing" id="typing">
+Digitando...
+</div>
+
+<div class="chat-input-area">
+
+<input
+type="text"
+id="userInput"
+placeholder="Digite sua dúvida..."
+onkeypress="if(event.key==='Enter') sendMessage()"
+>
+
+<button onclick="sendMessage()">
+➤
+</button>
+
+</div>
+
+</div>
+
+<style>
+
+/* BOTÃO FLUTUANTE ANIMADO */
+
+.chat-toggle{
+position:fixed;
+bottom:20px;
+right:20px;
+width:75px;
+height:75px;
+border-radius:50%;
+background:linear-gradient(45deg,#00AEEF,#006eff);
+display:flex;
+justify-content:center;
+align-items:center;
+cursor:pointer;
+z-index:9999;
+overflow:hidden;
+box-shadow:
+0 0 15px #00AEEF,
+0 0 30px #00AEEF;
+animation:pulse 2s infinite;
+transition:0.3s;
+}
+
+.chat-toggle:hover{
+transform:scale(1.1) rotate(5deg);
+}
+
+@keyframes pulse{
+
+0%{
+box-shadow:
+0 0 10px #00AEEF,
+0 0 20px #00AEEF;
+}
+
+50%{
+box-shadow:
+0 0 25px #00AEEF,
+0 0 50px #00AEEF;
+}
+
+100%{
+box-shadow:
+0 0 10px #00AEEF,
+0 0 20px #00AEEF;
+}
+
+}
+
+/* ÍCONES */
+
+.chat-toggle .icon{
+position:absolute;
+font-size:32px;
+opacity:0;
+transform:scale(0.5) rotate(-20deg);
+animation:iconsRotate 9s infinite;
+}
+
+.chat-toggle .icon:nth-child(1){
+animation-delay:0s;
+}
+
+.chat-toggle .icon:nth-child(2){
+animation-delay:3s;
+}
+
+.chat-toggle .icon:nth-child(3){
+animation-delay:6s;
+}
+
+@keyframes iconsRotate{
+
+0%{
+opacity:0;
+transform:scale(0.5) rotate(-20deg);
+}
+
+10%{
+opacity:1;
+transform:scale(1) rotate(0deg);
+}
+
+30%{
+opacity:1;
+transform:scale(1.1);
+}
+
+40%{
+opacity:0;
+transform:scale(0.5) rotate(20deg);
+}
+
+100%{
+opacity:0;
+}
+
+}
+
+/* BRILHO */
+
+.chat-toggle::before{
+content:"";
+position:absolute;
+width:120%;
+height:120%;
+background:linear-gradient(
+45deg,
+transparent,
+rgba(255,255,255,0.3),
+transparent
+);
+transform:rotate(25deg);
+animation:shine 3s infinite;
+}
+
+@keyframes shine{
+
+0%{
+left:-150%;
+}
+
+100%{
+left:150%;
+}
+
+}
+
+/* CHAT BOX */
+
+.chat-box{
+position:fixed;
+bottom:105px;
+right:20px;
+width:340px;
+height:540px;
+background:#071B34;
+border-radius:22px;
+display:none;
+flex-direction:column;
+overflow:hidden;
+z-index:9999;
+border:1px solid #00AEEF;
+box-shadow:0 0 35px #00AEEF55;
+animation:showChat .4s ease;
+}
+
+@keyframes showChat{
+from{
+opacity:0;
+transform:translateY(30px) scale(.9);
+}
+to{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+}
+
+.chat-header{
+background:linear-gradient(45deg,#00AEEF,#006eff);
+padding:16px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-weight:bold;
+font-size:20px;
+}
+
+.close-chat{
+cursor:pointer;
+}
+
+.quick-questions{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+padding:10px;
+background:#06101d;
+}
+
+.quick-questions button{
+background:#00AEEF22;
+border:1px solid #00AEEF;
+color:white;
+padding:8px 12px;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+font-size:13px;
+}
+
+.quick-questions button:hover{
+background:#00AEEF;
+transform:scale(1.05);
+}
+
+.chat-messages{
+flex:1;
+padding:15px;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.bot,
+.user{
+padding:12px 15px;
+border-radius:15px;
+max-width:85%;
+animation:msg .3s ease;
+line-height:1.5;
+}
+
+@keyframes msg{
+from{
+opacity:0;
+transform:translateY(10px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.bot{
+background:#0d3c6e;
+align-self:flex-start;
+}
+
+.user{
+background:#00AEEF;
+align-self:flex-end;
+}
+
+.typing{
+display:none;
+padding:10px 15px;
+font-size:13px;
+background:#0d3c6e;
+margin:10px;
+border-radius:12px;
+width:fit-content;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+50%{
+opacity:.5;
+}
+}
+
+.chat-input-area{
+display:flex;
+padding:12px;
+background:#06101d;
+}
+
+.chat-input-area input{
+flex:1;
+padding:12px;
+border:none;
+outline:none;
+border-radius:12px;
+background:#0d3c6e;
+color:white;
+}
+
+.chat-input-area button{
+margin-left:10px;
+width:50px;
+border:none;
+border-radius:12px;
+background:#00AEEF;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+</style>
+
+<script>
+
+function toggleChat(){
+
+const box = document.getElementById("chatBox");
+
+if(box.style.display === "flex"){
+box.style.display = "none";
+}else{
+box.style.display = "flex";
+}
+
+}
+
+function quickQuestion(text){
+
+document.getElementById("userInput").value = text;
+
+sendMessage();
+
+}
+
+function sendMessage(){
+
+const input = document.getElementById("userInput");
+
+const msg = input.value;
+
+const lower = msg.toLowerCase();
+
+if(msg.trim() === "") return;
+
+const chat = document.getElementById("chatMessages");
+
+chat.innerHTML += `
+<div class="user">
+${msg}
+</div>
+`;
+
+chat.scrollTop = chat.scrollHeight;
+
+input.value = "";
+
+document.getElementById("typing").style.display = "block";
+
+let resposta = "";
+
+if(
+lower.includes("oi") ||
+lower.includes("olá") ||
+lower.includes("ola")
+){
+
+resposta = "👋 Olá! Bem-vindo à Sallun Cell. Como posso ajudar?";
+
+}
+
+else if(
+lower.includes("conserto") ||
+lower.includes("arrumar") ||
+lower.includes("tela") ||
+lower.includes("assistencia")
+){
+
+resposta = `
+📱 Fazemos assistência técnica especializada.<br><br>
+✔ Troca de tela<br>
+✔ Bateria<br>
+✔ Conector<br>
+✔ Atualização de sistema
+`;
+
+}
+
+else if(
+lower.includes("capinha") ||
+lower.includes("capas")
+){
+
+resposta = `
+🛡️ Temos várias capinhas modernas e resistentes para diversos modelos.
+`;
+
+}
+
+else if(
+lower.includes("fone") ||
+lower.includes("airpods") ||
+lower.includes("bluetooth")
+){
+
+resposta = `
+🎧 Trabalhamos com fones bluetooth e acessórios premium.
+`;
+
+}
+
+else if(
+lower.includes("usado") ||
+lower.includes("iphone") ||
+lower.includes("celular")
+){
+
+resposta = `
+🔄 Compramos e vendemos celulares usados com garantia.
+`;
+
+}
+
+else if(
+lower.includes("preço") ||
+lower.includes("valor") ||
+lower.includes("quanto")
+){
+
+resposta = `
+💰 Para valores atualizados, fale conosco no WhatsApp:<br><br>
+📞 (45) 9982-9121
+`;
+
+}
+
+else if(
+lower.includes("pagamento") ||
+lower.includes("pix") ||
+lower.includes("cartão")
+){
+
+resposta = `
+💳 Aceitamos PIX, cartão e dinheiro.
+`;
+
+}
+
+else if(
+lower.includes("horário") ||
+lower.includes("abre")
+){
+
+resposta = `
+🕒 Consulte nosso horário no WhatsApp:<br><br>
+📞 (45) 9982-9121
+`;
+
+}
+
+else if(
+lower.includes("whatsapp") ||
+lower.includes("contato")
+){
+
+resposta = `
+📞 WhatsApp Sallun Cell:<br><br>
+<b>(45) 9982-9121</b>
+`;
+
+}
+
+else{
+
+resposta = `
+🤖 Ainda estou aprendendo essa resposta 😅<br><br>
+Fale com nossa equipe no WhatsApp:<br><br>
+📞 <b>(45) 9982-9121</b>
+`;
+
+}
+
+setTimeout(()=>{
+
+document.getElementById("typing").style.display = "none";
+
+chat.innerHTML += `
+<div class="bot">
+${resposta}
+</div>
+`;
+
+chat.scrollTop = chat.scrollHeight;
+
+},900);
+
+}
+
+</script>
+setTimeout(()=>{
+
+document.getElementById("typing").style.display = "none";
+
+chat.innerHTML += `
+<div class="bot">
+${resposta}
+</div>
+`;
+
+chat.scrollTop = chat.scrollHeight;
+
+},900);
+
+}
+
+</script>
